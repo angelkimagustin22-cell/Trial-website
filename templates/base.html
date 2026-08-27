@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{% block title %}Website{% endblock %}</title>
+	<style>
+		:root { --ink: #151515; --muted: #666; --line: #e5e5e5; --accent: #d9ff3f; }
+		* { box-sizing: border-box; }
+		body { margin: 0; background: #fff; color: var(--ink); font-family: Arial, sans-serif; }
+		a { color: inherit; }
+		.site { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+		nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; border-bottom: 1px solid var(--line); }
+		.brand { font-size: 1.25rem; font-weight: 700; text-decoration: none; letter-spacing: -.04em; }
+		.nav-links { display: flex; align-items: center; gap: 28px; font-size: .9rem; }
+		.nav-links a { text-decoration: none; }
+		.button { display: inline-block; padding: 13px 20px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-weight: 700; font-size: .85rem; text-decoration: none; cursor: pointer; }
+		.button:hover { background: #333; }
+		.button-light { background: #fff; color: var(--ink); }
+		main { padding: 0 0 80px; }
+		.flash-list { padding-top: 18px; }
+		.flash { margin: 8px 0; padding: 12px 16px; border-left: 3px solid var(--accent); background: #fafafa; font-size: .85rem; }
+		.card { max-width: 420px; padding: 28px; border: 1px solid var(--line); }
+		label { display: block; margin-top: 16px; font-weight: bold; }
+		input { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; }
+		button { display: inline-block; margin-top: 22px; padding: 11px 18px; background: var(--ink); color: white; border: 0; cursor: pointer; }
+		@media (max-width: 600px) { .site { width: min(100% - 28px, 1120px); } .nav-links { gap: 10px; } .nav-links .button { padding: 10px 12px; } }
+	</style>
+</head>
+<body>
+	<div class="site">
+	<nav>
+		<a class="brand" href="{{ url_for('home') }}">First website</a>
+		<div class="nav-links">
+			<a class="nav-home button button-light" href="{{ url_for('home') }}">Home</a>
+		{% if session.get('username') %}
+			<a href="{{ url_for('dashboard') }}">Dashboard</a>
+			<a class="button button-light" href="{{ url_for('logout') }}">Log out</a>
+		{% else %}
+			<a class="button button-light" href="{{ url_for('login') }}">Log in</a>
+			<a class="button" href="{{ url_for('register') }}">Register</a>
+		{% endif %}
+		</div>
+	</nav>
+	{% for category, message in get_flashed_messages(with_categories=true) %}
+		<div class="message">{{ message }}</div>
+	{% endfor %}
+	{% block content %}{% endblock %}
+	</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Register | Website{% endblock %}
+{% block content %}
+<h1>Create your account</h1>
+<p>Register once, then you will be signed in automatically.</p>
+<form class="card" method="post">
+	<label for="username">Username</label>
+	<input id="username" name="username" type="text" required autocomplete="username">
+	<label for="password">Password</label>
+	<input id="password" name="password" type="password" minlength="6" required autocomplete="new-password">
+	<button type="submit">Register</button>
+</form>
+{% endblock %}
